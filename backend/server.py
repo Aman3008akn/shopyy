@@ -601,8 +601,8 @@ async def checkout(checkout_data: CheckoutRequest, current_user: Dict = Depends(
     # Create Stripe payment intent
     try:
         payment_intent = stripe.PaymentIntent.create(
-            amount=int(total * 100),  # Convert to cents
-            currency="usd",
+            amount=int(total * 100),  # Convert to paise (smallest unit)
+            currency="inr",
             metadata={
                 "user_id": current_user["id"],
                 "email": current_user["email"]
